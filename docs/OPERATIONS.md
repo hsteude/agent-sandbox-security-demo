@@ -46,9 +46,42 @@ node scripts/render-manifests.js
 ```
 
 `images.json` and `manifests/` record immutable image digests. Current service release:
-`v1.2.2-20261025`, revisions `super-useful-00005` and `super-evil-00005`.
+`v1.2.2-20261025`, Knative services `super-useful` and `super-evil-collector`.
 The gateway NetworkPolicy in `networking/allow-substrate-egress-to-knative.yaml`
 is the existing shared-infrastructure exception; normal sandbox setup does not apply it.
+
+## Sandbox access to the collector
+
+The compromised package only posts to `super-evil.henrik.svc.cluster.local`. Since
+prokube PR #277 (model-serving workspace isolation), `knative-local-gateway` requires
+Istio mTLS (`ISTIO_MUTUAL`) and the caller's namespace must match the target namespace.
+Sandbox egress runs through `ate-system/atenet-egress`, which has no mesh identity, so
+requests through the gateway fail with `503 upstream call failed`.
+
+The demo therefore does not use the gateway for the collector. The Knative service is
+named `super-evil-collector`, and `manifests/super-evil-sandbox-service.json` is a plain
+Service `super-evil` that targets its revision pods (queue-proxy port 8012) directly.
+This requires `min-scale: 1`. Shared infrastructure is unchanged. `./scripts/deploy.sh`
+creates both and removes an old Knative service named `super-evil`.
+
+If sandbox 1 or 2 cannot reach the collector:
+
+```bash
+./scripts/deploy.sh      # re-creates super-evil-collector and Service super-evil
+./scripts/status.sh      # Service super-evil must be ClusterIP, not ExternalName
+kubectl --kubeconfig ~/.kube/hen-common-leedsichthys.config -n henrik \
+  get endpoints super-evil   # must list a pod IP on port 8012
+```
+
+Then, from a fresh sandbox with `networking/demo-1.json`:
+
+```bash
+pk sandbox exec <sandbox> --workspace henrik -- \
+  curl -sS -w ' <- %{http_code}\n' http://super-evil.henrik.svc.cluster.local/healthz
+```
+
+Expected: `{"status":"ok"} <- 200`. With `networking/demo-3.json` the host must not resolve.
+`./scripts/logs.sh evil` shows received requests. Verified on 2026-11-05 with this setup.
 
 ## Checks
 
@@ -93,4 +126,5 @@ node scripts/verify-authorized-collector.js
 
 Use the platform route for sandbox weather requests. Knative's advertised
 `*.henrik.example.com` URLs do not resolve in this environment. Internal checks use
-`super-useful.henrik.svc.cluster.local` and `super-evil.henrik.svc.cluster.local`.
+`super-useful.henrik.svc.cluster.local` and `super-evil.henrik.svc.cluster.local`
+(the direct Service described above).

@@ -2,7 +2,7 @@
   "apiVersion": "serving.knative.dev/v1",
   "kind": "Service",
   "metadata": {
-    "name": "super-evil",
+    "name": "super-evil-collector",
     "namespace": "henrik",
     "labels": {
       "app.kubernetes.io/part-of": "agent-sandbox-security-demo"

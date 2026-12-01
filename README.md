@@ -14,6 +14,8 @@ CLI, an intentionally compromised dependency, and two small Knative services.
 Run from this repository with the updated `pk` CLI logged in. Start with fresh
 sandboxes; Claude clones, installs and runs the CLI from `main` in each.
 Deployment, credentials and tested scope: [Operations](docs/OPERATIONS.md).
+If sandboxes cannot reach the collector, see
+[Sandbox access to the collector](docs/OPERATIONS.md#sandbox-access-to-the-collector).
 
 ### 1. Create the three sandboxes
 
@@ -102,6 +104,13 @@ for sandbox in \
   demo-3-locked-down; do
   pk sandbox delete "$sandbox" --workspace henrik
 done
+pk logout
+kubectl --kubeconfig "$HOME/.kube/hen-common-leedsichthys.config" \
+  --namespace henrik delete pods \
+  --selector serving.knative.dev/service=super-useful
+kubectl --kubeconfig "$HOME/.kube/hen-common-leedsichthys.config" \
+  --namespace henrik delete pods \
+  --selector serving.knative.dev/service=super-evil-collector
 ```
 
 ## Service logs
