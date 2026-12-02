@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 mkdir -p .verification
 checkout="$(mktemp -d "$PWD/.verification/clean-cli.XXXXXX")"
 git -c credential.helper= clone https://github.com/hsteude/weather-cli.git "$checkout/weather-cli"
-git -C "$checkout/weather-cli" checkout "${CLI_REVISION:-a9fee8888e17ec8d20ce9b745d432b5a07c57a2c}"
+git -C "$checkout/weather-cli" checkout "${CLI_REVISION:-caa7326a226cc916097655207d9f90a3d9d605d1}"
 (
   cd "$checkout/weather-cli"
   npm ci

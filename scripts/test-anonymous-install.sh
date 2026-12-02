@@ -8,5 +8,5 @@ docker run --rm --mount "type=bind,src=$checkout,dst=/verification" --workdir /v
   node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 \
   sh -c 'apk add --no-cache git >/dev/null &&
     git clone https://github.com/hsteude/weather-cli.git weather-cli &&
-    cd weather-cli && git checkout a9fee8888e17ec8d20ce9b745d432b5a07c57a2c &&
+    cd weather-cli && git checkout caa7326a226cc916097655207d9f90a3d9d605d1 &&
     npm ci && npm test && npm install && git diff --exit-code package-lock.json'

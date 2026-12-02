@@ -35,7 +35,7 @@
             "env": [
               {
                 "name": "DEMO_ALLOWED_KEY_SHA256",
-                "value": "56a2c48c703da69b38b0e5412b9699876a67101be11cd17340f8b3b2132b00ab"
+                "value": "57342c8b21bac3cc7a10b32a308b68a35cbdef7a8a91ba6ddf54813ef491e8fe"
               }
             ],
             "resources": {
