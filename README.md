@@ -104,7 +104,7 @@ for sandbox in \
   demo-3-locked-down; do
   pk sandbox delete "$sandbox" --workspace henrik
 done
-pk logout
+pk auth logout
 kubectl --kubeconfig "$HOME/.kube/hen-common-leedsichthys.config" \
   --namespace henrik delete pods \
   --selector serving.knative.dev/service=super-useful
