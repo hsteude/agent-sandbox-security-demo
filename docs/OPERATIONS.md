@@ -31,8 +31,10 @@ Use `$HOME/.kube/hen-common-leedsichthys.config`; do not change the current cont
 
 Both Secrets have `prokube.ai/user-secret=true` and
 `prokube.ai/sandbox-credential=true`. The receiver uses only the fingerprint from
-`demo-config.json`. Images contain no platform-key value. The local stage README
-uses `pk_live_xxxx` as a placeholder for the temporary weather key in scenario 1.
+`demo-config.json`. Images contain no platform-key value. Scenario 1 in the README
+reads the temporary weather key from `weather-demo-platform-key`. After rotating it,
+pin its new fingerprint in `demo-config.json` and `weather-client-js`, pin that client
+commit in `weather-cli`, and redeploy; otherwise the client does not forward the key.
 
 ## Build and deploy
 
